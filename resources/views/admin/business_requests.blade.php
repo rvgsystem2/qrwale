@@ -71,6 +71,9 @@
         <div><b>Instagram:</b> {{ $r->insta_url ?? '-' }}</div>
         <div><b>LinkedIn:</b> {{ $r->linkden_url ?? '-' }}</div>
         <div><b>Twitter:</b> {{ $r->twiter_url ?? '-' }}</div>
+        @if($r->whatsapp_group_url)
+            <div><b>WhatsApp Group:</b> <a href="{{ $r->whatsapp_group_url }}" target="_blank" rel="noopener noreferrer" class="text-green-700 underline">Open group ↗</a></div>
+        @endif
         <div><b>Review:</b> {{ $r->review_url ?? '-' }}</div>
         <div><b>Address:</b> {{ $r->address ?? '-' }}</div>
         <div><b>Rating:</b> {{ $r->rating ?? '-' }}</div>

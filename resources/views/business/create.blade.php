@@ -8,7 +8,7 @@
             </div><a href="{{ route('business.index') }}" class="rounded-xl border px-4 py-2 text-sm font-bold">Back</a>
         </div>
     </x-slot>
-    @php $fields=[['bussiness_name','Business name','text',1],['custum_url','Custom URL','text',0],['tagline','Tagline','text',0],['business_category','Business category','text',0],['contact_person','Contact person','text',0],['mobile_number','Mobile number','tel',0],['alternate_mobile','Alternate mobile','tel',0],['watsapp_url','WhatsApp number','tel',0],['email','Email','email',0],['opening_hours','Opening hours','text',0],['gstin','GSTIN / UIN','text',0],['msme_number','MSME registration no.','text',0],['website_url','Website URL','url',0],['google_map_url','Google Maps URL','url',0],['fb_url','Facebook URL','url',0],['insta_url','Instagram URL','url',0],['linkden_url','LinkedIn URL','url',0],['twiter_url','X / Twitter URL','url',0],['youtube_url','YouTube URL','url',0],['review_url','Review URL','url',0]]; @endphp
+    @php $fields=[['bussiness_name','Business name','text',1],['custum_url','Custom URL','text',0],['tagline','Tagline','text',0],['business_category','Business category','text',0],['contact_person','Contact person','text',0],['mobile_number','Mobile number','tel',0],['alternate_mobile','Alternate mobile','tel',0],['watsapp_url','WhatsApp number','tel',0],['whatsapp_group_url','WhatsApp Group invite link','url',0],['email','Email','email',0],['opening_hours','Opening hours','text',0],['gstin','GSTIN / UIN','text',0],['msme_number','MSME registration no.','text',0],['website_url','Website URL','url',0],['google_map_url','Google Maps URL','url',0],['fb_url','Facebook URL','url',0],['insta_url','Instagram URL','url',0],['linkden_url','LinkedIn URL','url',0],['twiter_url','X / Twitter URL','url',0],['youtube_url','YouTube URL','url',0],['review_url','Review URL','url',0]]; @endphp
     <div class="py-8">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <form method="POST" enctype="multipart/form-data"
@@ -70,7 +70,11 @@
                                     </span>
                                     <input type="{{ $type }}" name="{{ $name }}"
                                         value="{{ old($name, $business->{$name} ?? '') }}" @required($required)
-                                        class="w-full rounded-xl border-slate-300 focus:border-red-700 focus:ring-red-700"></label>
+                                        class="w-full rounded-xl border-slate-300 focus:border-red-700 focus:ring-red-700">
+                                    @if ($name === 'whatsapp_group_url')
+                                        <small class="mt-1 block text-slate-500">Paste https://chat.whatsapp.com/... to show a Join WhatsApp Group button after QR scan.</small>
+                                    @endif
+                                </label>
                             @endforeach
                             <label class="md:col-span-2"><span class="mb-1.5 block text-sm font-bold">Address</span>
                                 <textarea name="address" rows="3"

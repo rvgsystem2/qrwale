@@ -79,6 +79,13 @@
     </div>
 </div>
 
+<div>
+    <label for="whatsapp_group_url">WhatsApp Group invite link</label>
+    <input id="whatsapp_group_url" type="url" name="whatsapp_group_url"
+        value="{{ old('whatsapp_group_url') }}" placeholder="https://chat.whatsapp.com/..." class="input" maxlength="2048">
+    <p class="hint">QR scan के बाद ग्राहक इस लिंक से आपके WhatsApp group में जुड़ सकते हैं।</p>
+</div>
+
 <div class="grid md:grid-cols-2 gap-4">
     <div>
         <label>वेबसाइट लिंक</label>

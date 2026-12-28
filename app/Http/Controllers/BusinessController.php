@@ -179,7 +179,7 @@ public function showQRPage($identifier)
     public function trackSocialClick(Request $request, $id)
 {
     $business = Business::findOrFail($id);
-    $platform = $request->validate(['platform'=>['required',Rule::in(['call','whatsapp','website','google','facebook','instagram','linkedin','twitter','youtube','review'])]])['platform'];
+    $platform = $request->validate(['platform'=>['required',Rule::in(['call','whatsapp','website','google','facebook','instagram','linkedin','twitter','youtube','review','whatsapp_group'])]])['platform'];
     $clicks = $business->social_clicks ?? [];
 
     // Increment the count for the selected platform
@@ -193,16 +193,33 @@ public function showQRPage($identifier)
 
 
 
-    public function index() {
-        if (auth()->user()->hasRole('Super Admin')) {
-            $businesses = Business::with(['user','template'])->latest()->get();
-        } else {
-            $businesses = Business::with(['user','template'])->where('user_id', auth()->id())->latest()->get();
+    public function index(Request $request)
+    {
+        $validated = $request->validate(['search' => ['nullable', 'string', 'max:150']]);
+        $search = trim($validated['search'] ?? '');
+        $query = Business::with(['user', 'template']);
+
+        if (!auth()->user()->hasRole('Super Admin')) {
+            $query->where('user_id', auth()->id());
         }
 
-        return view('business.index', compact('businesses'));
-    }
+        if ($search !== '') {
+            $query->where(function ($query) use ($search) {
+                foreach (['bussiness_name', 'contact_person', 'mobile_number', 'alternate_mobile', 'email', 'custum_url'] as $field) {
+                    $query->orWhere($field, 'like', '%' . $search . '%');
+                }
+                $query->orWhereHas('user', function ($owner) use ($search) {
+                    $owner->where('name', 'like', '%' . $search . '%')
+                        ->orWhere('email', 'like', '%' . $search . '%')
+                        ->orWhere('phone_number', 'like', '%' . $search . '%');
+                });
+            });
+        }
 
+        $businesses = $query->latest()->paginate(18)->withQueryString();
+
+        return view('business.index', compact('businesses', 'search'));
+    }
 
 
     public function create() {

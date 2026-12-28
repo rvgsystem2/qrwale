@@ -32,6 +32,7 @@ class BusinessRequest extends FormRequest
         'insta_url' => 'nullable|url',
         'linkden_url' => 'nullable|url',
         'watsapp_url' => 'nullable|string|max:20',
+        'whatsapp_group_url' => ['nullable', 'url:https', 'max:2048', 'regex:~^https://chat\.whatsapp\.com/[A-Za-z0-9]+/?(?:\?[^\s#]*)?$~i'],
         'twiter_url' => 'nullable|url',
         'review_url' => 'nullable|url',
         'email' => 'nullable|email|max:255',

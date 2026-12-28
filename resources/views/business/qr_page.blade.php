@@ -7,7 +7,7 @@
     $layout = $t?->layout ?? 'split';
     $card = $t?->card_style ?? 'soft';
     $mobile = preg_replace('/\D+/', '', $business->mobile_number ?? '');
-    $links = array_filter(['website' => ['Website', $business->website_url, '🌐'], 'google' => ['Location', $business->google_map_url, '📍'], 'instagram' => ['Instagram', $business->insta_url, '◎'], 'facebook' => ['Facebook', $business->fb_url, 'f'], 'linkedin' => ['LinkedIn', $business->linkden_url, 'in'], 'twitter' => ['X / Twitter', $business->twiter_url, '𝕏'], 'youtube' => ['YouTube', $business->youtube_url, '▶'], 'review' => ['Review us', $business->review_url, '★']], fn($v) => filled($v[1]));
+    $links = array_filter(['website' => ['Website', $business->website_url, '🌐'], 'google' => ['Location', $business->google_map_url, '📍'], 'instagram' => ['Instagram', $business->insta_url, '◎'], 'facebook' => ['Facebook', $business->fb_url, 'f'], 'linkedin' => ['LinkedIn', $business->linkden_url, 'in'], 'twitter' => ['X / Twitter', $business->twiter_url, '𝕏'], 'youtube' => ['YouTube', $business->youtube_url, '▶']], fn($v) => filled($v[1]));
     $detail = ['contact_person' => 'Contact person', 'mobile_number' => 'Mobile', 'alternate_mobile' => 'Alternate mobile', 'email' => 'Email', 'address' => 'Address', 'opening_hours' => 'Opening hours', 'gstin' => 'GSTIN / UIN', 'msme_number' => 'MSME Reg. No.'];
 @endphp
 <!doctype html>
@@ -40,6 +40,7 @@
                 <header
                     class="relative overflow-hidden px-6 py-10 text-center text-white sm:px-10 {{ $layout === 'split' ? 'lg:flex lg:flex-col lg:justify-center' : ' ' }}"
                     style="background:linear-gradient(135deg,{{ $primary }},{{ $secondary }})">
+                    @include('business.partials.profile-actions')
                     <div class="absolute -right-20 -top-20 h-64 w-64 rounded-full opacity-20 blur-3xl"
                         style="background:{{ $accent }}"></div>
                     <div class="relative">

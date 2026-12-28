@@ -31,7 +31,7 @@ class BusinessApprovalController extends Controller
 
         Business::create($requestRow->only([
             'bussiness_name','mobile_number','website_url','fb_url',
-            'insta_url','linkden_url','watsapp_url','twiter_url',
+            'insta_url','linkden_url','watsapp_url','whatsapp_group_url','twiter_url',
             'review_url','address','rating','logo_img','custum_url'
         ]));
 

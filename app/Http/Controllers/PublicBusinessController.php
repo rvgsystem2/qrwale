@@ -25,6 +25,7 @@ class PublicBusinessController extends Controller
         'insta_url'      => 'nullable|url|max:255',
         'linkden_url'    => 'nullable|url|max:255',
         'watsapp_url'    => 'nullable|string|max:20',
+        'whatsapp_group_url' => ['nullable', 'url:https', 'max:2048', 'regex:~^https://chat\.whatsapp\.com/[A-Za-z0-9]+/?(?:\?[^\s#]*)?$~i'],
         'twiter_url'     => 'nullable|url|max:255',
         'review_url'     => 'nullable|url|max:255',
         'address'        => 'nullable|string',

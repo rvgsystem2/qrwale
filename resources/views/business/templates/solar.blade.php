@@ -204,6 +204,7 @@
 
             {{-- Hero section --}}
             <header class="hero-background relative overflow-hidden text-white">
+                    @include('business.partials.profile-actions')
 
                 {{-- Decorative sun --}}
                 <div
@@ -722,8 +723,7 @@
                     $business->fb_url ||
                     $business->linkden_url ||
                     $business->twiter_url ||
-                    $business->youtube_url ||
-                    $business->review_url
+                    $business->youtube_url
                 )
                     <section class="mt-12">
                         <div class="text-center">
@@ -880,32 +880,12 @@
                                     </strong>
                                 </a>
                             @endif
-
-                            @if($business->review_url)
-                                <a
-                                    href="{{ $business->review_url }}"
-                                    target="_blank"
-                                    rel="noopener"
-                                    data-track="review"
-                                    class="rounded-2xl border border-amber-100 bg-amber-50 p-4 text-center transition hover:-translate-y-1 hover:shadow-md"
-                                >
-                                    <span
-                                        class="mx-auto grid h-11 w-11 place-items-center rounded-full bg-sun-400 text-xl font-black text-black"
-                                    >
-                                        ★
-                                    </span>
-
-                                    <strong class="mt-2 block text-sm">
-                                        Review Us
-                                    </strong>
-                                </a>
-                            @endif
                         </div>
                     </section>
                 @endif
 
                 {{-- Bottom actions --}}
-                <section class="mt-10 grid gap-3 sm:grid-cols-2">
+                <section class="mt-10 grid gap-3">
                     <button
                         type="button"
                         onclick="shareBusiness()"
@@ -913,25 +893,6 @@
                     >
                         ↗ Share Business Profile
                     </button>
-
-                    @if($business->review_url)
-                        <a
-                            href="{{ $business->review_url }}"
-                            target="_blank"
-                            rel="noopener"
-                            data-track="review"
-                            class="rounded-2xl bg-gradient-to-r from-sun-400 to-sun-500 px-5 py-4 text-center font-black text-slate-950 shadow-lg transition hover:-translate-y-1"
-                        >
-                            ★ Give Your Review
-                        </a>
-                    @elseif($business->exists)
-                        <a
-                            href="{{ route('business.rating', $business->id) }}"
-                            class="rounded-2xl bg-gradient-to-r from-sun-400 to-sun-500 px-5 py-4 text-center font-black text-slate-950 shadow-lg transition hover:-translate-y-1"
-                        >
-                            ★ Give Your Review
-                        </a>
-                    @endif
                 </section>
             </div>
 
